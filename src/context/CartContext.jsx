@@ -11,7 +11,7 @@ export function CartProvider({ children }) {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       return saved ? JSON.parse(saved) : [];
-    } catch (e) {
+    } catch {
       return [];
     }
   });
@@ -21,7 +21,7 @@ export function CartProvider({ children }) {
     try {
       const saved = localStorage.getItem(THEME_KEY);
       return saved || 'dark';
-    } catch (e) {
+    } catch {
       return 'dark';
     }
   });
@@ -235,6 +235,7 @@ export function CartProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react/only-export-components
 export function useCart() {
   const context = useContext(CartContext);
   if (!context) throw new Error("useCart must be used within a CartProvider");
